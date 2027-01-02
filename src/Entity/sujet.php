@@ -1,5 +1,4 @@
 <?php
-require __DIR__."/database.php";
 class Sujet{
     public function __construct(
         private readonly ?int  $id,
@@ -8,7 +7,8 @@ class Sujet{
         private string $categorie,
         private string $description , 
         private int $difficulte, 
-        private string $date_creation)
+        private string $date_creation,
+        private string $formateurNom='')
         {}
     public function getCategorie(){
         return match($this->categorie){
@@ -34,6 +34,10 @@ class Sujet{
         }
         if($this->description===''){
             $error[]="la description est obligatoir ";
+        }if($this->categorie===''){
+            $error[]="voyez choisir une categorie";
+        }if($this->difficulte===''){
+            $error[]="Voyer donner la difficulé au ce sujet";
         }
         return $error;
      }
@@ -52,10 +56,9 @@ class Sujet{
      public  function  getFormateurId(){
         return $this->formateur_id;
      }
-
-
-
-
-
 }
+
+// $su=new Sujet(1,'rr',2,'',"fff",2,date('Y-m-d H:i:s'));
+// $su->dfficulte=4;
+// var_dump($su);
 ?>
